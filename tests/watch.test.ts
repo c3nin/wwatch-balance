@@ -93,3 +93,15 @@ test("parseArgs fills defaults and clamps the interval", () => {
   assert.throws(() => parseArgs([]), /exactly one address/);
   assert.throws(() => parseArgs([address, "--bogus"]), /unknown flag/);
 });
+
+test("parseArgs reads the json flag", () => {
+  const address = "0x" + "33".repeat(20);
+  const options = parseArgs([address, "--json", "--rpc", "http://127.0.0.1:9000"]);
+  assert.equal(options.json, true);
+  assert.equal(options.rpc, "http://127.0.0.1:9000");
+});
+
+test("parseArgs keeps count zero as unbounded", () => {
+  const address = "0x" + "44".repeat(20);
+  assert.equal(parseArgs([address, "--count", "0"]).count, 0);
+});
