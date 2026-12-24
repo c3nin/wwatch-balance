@@ -31,6 +31,11 @@ node --experimental-strip-types src/cli.ts 0xabc... --rpc http://localhost:8545 
 - Addresses must be 20 bytes of hex; EIP-55 checksums are not enforced.
 - HTTP status codes other than 2xx are treated as transport failures.
 
+## Exit codes
+
+- `0` the requested number of polls completed.
+- `2` bad flags, bad address, or an rpc failure.
+
 ## Caveats
 
 - No retry or backoff, so a flaky endpoint kills the watch.
